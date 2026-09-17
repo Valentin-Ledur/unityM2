@@ -63,7 +63,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
         if (_jumpAction != null && _jumpAction.triggered && _rigidbody.position.y < 1)
         {
-            _rigidbody.AddForce(0, 300, 0);
+            _rigidbody.AddForce(0, 5, 0);
             //_rigidbody.AddExplosionForce(5, new Vector3(0, 0, 0), 5);
 
         }
