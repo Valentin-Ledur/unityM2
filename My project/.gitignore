@@ -1,0 +1,42 @@
+# Dossiers générés automatiquement par Unity (très lourds, ne jamais versionner)
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Fichiers de projet générés pour les IDE (Visual Studio, Rider, VS Code)
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Dossiers d'outils et IDE
+.vs/
+.idea/
+.vscode/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# Crash reports
+sysinfo.txt
+crashlytics-build.properties
