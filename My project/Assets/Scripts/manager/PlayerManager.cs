@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(Animator))]
-public class NewMonoBehaviourScript : MonoBehaviour
+public class PlayerManager : MonoBehaviour
 {
     private static readonly int IsWalkingHash = Animator.StringToHash("isWalking");
     InputAction _moveAction;
@@ -11,6 +11,8 @@ public class NewMonoBehaviourScript : MonoBehaviour
     Rigidbody _rigidbody;
     Vector2 _moveInput;
     float _moveSpeed = 5f;
+
+    float _jumpForce = 5f;
 
     Animator _paladinController;
 
@@ -48,6 +50,8 @@ public class NewMonoBehaviourScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameManager.GameState.Playing)
+            return;
 
         if (_moveAction != null)
         {
@@ -60,19 +64,12 @@ public class NewMonoBehaviourScript : MonoBehaviour
             bool isMoving = _moveInput.sqrMagnitude > 0.01f;
             _paladinController.SetBool(IsWalkingHash, isMoving);
         }
-
-        if (_jumpAction != null && _jumpAction.triggered && _rigidbody.position.y < 1)
-        {
-            _rigidbody.AddForce(0, 5, 0);
-            //_rigidbody.AddExplosionForce(5, new Vector3(0, 0, 0), 5);
-
-        }
-
-
     }
 
     void Jump()
     {
-        _rigidbody.linearVelocity = new(_rigidbody.linearVelocity.x, 10, _rigidbody.linearVelocity.z);
+        if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameManager.GameState.Playing)
+            return;
+        _rigidbody.linearVelocity = new(_rigidbody.linearVelocity.x, _jumpForce, _rigidbody.linearVelocity.z);
     }
 }
