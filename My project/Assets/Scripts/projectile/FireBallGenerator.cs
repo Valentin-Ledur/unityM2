@@ -2,15 +2,24 @@ using UnityEngine;
 
 public class FireBallGenerator : MonoBehaviour
 {
+    [Header("Prefab")]
     public GameObject myPrefab;
 
-    float _lastSpawnTime = 0f;
-    float _timeInterval = 0.5f;
+    [Header("Rythme et position")]
+    [SerializeField] float _timeInterval = 1.5f;
+    [Tooltip("Décalage devant le cube pour éviter que la sphère naisse dedans")]
+    [SerializeField] float _spawnOffset = 0.8f;
 
-    private float _baseY = 0f;
+    [Header("Comportement de la sphère")]
+    [SerializeField] float _fireballSpeed = 8f;
+    [SerializeField] float _fireballLifetime = 1f;
+    [SerializeField] float _knockbackForce = 12f;
+
+    float _lastSpawnTime;
+
     void Start()
     {
-        Instantiate(myPrefab, new Vector3(0, 0, 0), Quaternion.identity);
+        SpawnFireBall();
     }
 
     void Update()
@@ -20,10 +29,33 @@ public class FireBallGenerator : MonoBehaviour
 
         if (Time.time - _lastSpawnTime >= _timeInterval)
         {
-            Instantiate(myPrefab, new Vector3(0, _baseY, 0), Quaternion.identity);
-            _lastSpawnTime = Time.time;
-
-            _baseY += 0.0f;
+            SpawnFireBall();
         }
+    }
+
+    void SpawnFireBall()
+    {
+        if (myPrefab == null)
+            return;
+
+        Vector3 spawnPos = transform.position + transform.forward * _spawnOffset;
+        GameObject instance = Instantiate(myPrefab, spawnPos, transform.rotation);
+
+        if (instance.TryGetComponent(out fireBall fb))
+        {
+            fb.Init(transform.forward, _fireballSpeed, _fireballLifetime, _knockbackForce);
+        }
+
+        _lastSpawnTime = Time.time;
+    }
+
+    void OnDrawGizmos()
+    {
+        Vector3 start = transform.position + transform.forward * _spawnOffset;
+        Vector3 end = start + transform.forward * (_fireballSpeed * _fireballLifetime);
+
+        Gizmos.color = Color.red;
+        Gizmos.DrawLine(start, end);
+        Gizmos.DrawWireSphere(end, 0.25f);
     }
 }
